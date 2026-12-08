@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
 import { OutletPricesCard } from "@/features/catalog/outlet-prices-card";
 import { ProductForm } from "@/features/catalog/product-form";
+import { ProductImageCard } from "@/features/catalog/product-image-card";
 import { ApiError } from "@/lib/errors";
 import { useOutlets, useProduct } from "@/lib/queries";
 import { useCanWrite } from "@/lib/use-can-write";
@@ -52,6 +53,7 @@ export default function HalamanUbahProduk({ params }: { params: Promise<{ id: st
         }
       />
       <div className="space-y-6">
+        <ProductImageCard key={`i-${product.id}`} product={product} canWrite={canWrite} />
         <ProductForm key={`f-${versi}-${product.updatedAt}`} product={product} canWrite={canWrite} onSaved={() => setVersi((v) => v + 1)} />
         <OutletPricesCard key={`o-${product.id}`} product={product} outlets={outlets} canWrite={canWrite} />
       </div>

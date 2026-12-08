@@ -69,6 +69,19 @@ export const api = {
     update: (id: string, body: S["UpdateProductDto"]) =>
       unwrap<Product>(client.PATCH(`${P}/products/{id}`, { params: { path: { id } }, body })),
     remove: (id: string) => unwrap<unknown>(client.DELETE(`${P}/products/{id}`, { params: { path: { id } } })),
+    /** Unggah/ganti foto (multipart field `image`; JPEG/PNG/WebP maks 5 MiB). */
+    uploadImage: (id: string, file: File) => {
+      const fd = new FormData();
+      fd.append("image", file);
+      return unwrap<Product>(
+        client.POST(`${P}/products/{id}/image`, {
+          params: { path: { id } },
+          body: fd as never,
+          bodySerializer: (b: unknown) => b as BodyInit,
+        }),
+      );
+    },
+    removeImage: (id: string) => unwrap<Product>(client.DELETE(`${P}/products/{id}/image`, { params: { path: { id } } })),
     addVariant: (id: string, body: S["CreateVariantDto"]) =>
       unwrap<Variant>(client.POST(`${P}/products/{id}/variants`, { params: { path: { id } }, body })),
     updateVariant: (id: string, variantId: string, body: S["UpdateVariantDto"]) =>

@@ -33,7 +33,6 @@ const skema = z.object({
   price: rupiah,
   cost: rupiahOpsional,
   // TODO: ganti field URL dengan upload foto setelah backend punya presigned URL upload.
-  imageUrl: z.string().trim().max(500, "Maksimal 500 karakter").refine((v) => v === "" || /^https?:\/\//.test(v), "Harus diawali http:// atau https://"),
   isActive: z.boolean(),
   variants: z.array(
     z.object({
@@ -61,7 +60,6 @@ function nilaiAwal(p?: Product): Nilai {
     barcode: p?.barcode ?? "",
     price: (p?.price ?? undefined) as number,
     cost: p?.cost ? p.cost : undefined,
-    imageUrl: p?.imageUrl ?? "",
     isActive: p?.isActive ?? true,
     variants: (p?.variants ?? []).map((v) => ({
       id: v.id,
@@ -130,7 +128,6 @@ export function ProductForm({ product, canWrite, onSaved }: { product?: Product;
         barcode: kosongKeUndef(v.barcode),
         price: v.price,
         cost: v.cost ?? 0,
-        imageUrl: v.imageUrl,
         isActive: v.isActive,
       };
 
@@ -138,7 +135,6 @@ export function ProductForm({ product, canWrite, onSaved }: { product?: Product;
         return api.products.create({
           ...dasar,
           description: kosongKeUndef(v.description),
-          imageUrl: kosongKeUndef(v.imageUrl),
           categoryId: kosongKeUndef(v.categoryId),
           variants: v.variants.map((x, i) => ({
             name: x.name,
@@ -200,7 +196,7 @@ export function ProductForm({ product, canWrite, onSaved }: { product?: Product;
     onSuccess: async (hasil) => {
       await qc.invalidateQueries({ queryKey: qk.products });
       if (!product) {
-        toast.success("Produk ditambahkan. Atur harga per outlet di sini kalau perlu.");
+        toast.success("Produk ditambahkan. Tambahkan foto dan atur harga per outlet di sini kalau perlu.");
         router.replace(`/produk/${hasil.id}`);
       } else {
         toast.success("Produk disimpan.");
@@ -220,7 +216,7 @@ export function ProductForm({ product, canWrite, onSaved }: { product?: Product;
       let ada = false;
       for (const [k, m] of Object.entries(fe)) {
         const path = e instanceof VariantStepError ? `variants.${e.index}.${k}` : k;
-        if (path === "name" || path === "price" || path === "cost" || path === "sku" || path === "barcode" || path === "description" || path === "imageUrl" || /^variants\.\d+\./.test(path)) {
+        if (path === "name" || path === "price" || path === "cost" || path === "sku" || path === "barcode" || path === "description" || /^variants\.\d+\./.test(path)) {
           setError(path as keyof Nilai, { message: m });
           ada = true;
         }
@@ -269,9 +265,6 @@ export function ProductForm({ product, canWrite, onSaved }: { product?: Product;
               <Input id="p-barcode" className="h-9" inputMode="numeric" {...register("barcode")} />
             </Field>
           </div>
-          <Field label="Link foto (opsional)" htmlFor="p-img" error={formState.errors.imageUrl?.message} hint="Upload foto belum tersedia. Tempel link gambarnya dulu ya.">
-            <Input id="p-img" className="h-9" inputMode="url" placeholder="https://..." {...register("imageUrl")} />
-          </Field>
         </section>
 
         <section className="space-y-4 rounded-xl border bg-card p-4 sm:p-6">

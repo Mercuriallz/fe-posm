@@ -1,5 +1,6 @@
 "use client";
 
+import { ProductThumb } from "@/features/catalog/product-thumb";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -88,9 +89,12 @@ export default function HalamanProduk() {
       id: "nama",
       header: "Produk",
       cell: ({ row }) => (
-        <Link href={`/produk/${row.original.id}`} className="block hover:underline">
-          <div className="font-medium">{row.original.name}</div>
-          {row.original.sku && <div className="text-xs text-muted-foreground">SKU {row.original.sku}</div>}
+        <Link href={`/produk/${row.original.id}`} className="flex items-center gap-3 hover:underline">
+          <ProductThumb url={row.original.imageUrl} name={row.original.name} />
+          <div className="min-w-0">
+            <div className="font-medium">{row.original.name}</div>
+            {row.original.sku && <div className="text-xs text-muted-foreground">SKU {row.original.sku}</div>}
+          </div>
         </Link>
       ),
     },
@@ -205,9 +209,12 @@ export default function HalamanProduk() {
           mobileCard={(p) => (
             <div className="rounded-xl border bg-card p-4">
               <div className="flex items-start justify-between gap-2">
-                <Link href={`/produk/${p.id}`} className="min-w-0">
-                  <div className="font-medium">{p.name}</div>
-                  <div className="text-xs text-muted-foreground">{namaKategori(p.categoryId)}</div>
+                <Link href={`/produk/${p.id}`} className="flex min-w-0 items-center gap-3">
+                  <ProductThumb url={p.imageUrl} name={p.name} />
+                  <div className="min-w-0">
+                    <div className="font-medium">{p.name}</div>
+                    <div className="text-xs text-muted-foreground">{namaKategori(p.categoryId)}</div>
+                  </div>
                 </Link>
                 {statusBadge(p)}
               </div>

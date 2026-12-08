@@ -17,7 +17,7 @@ export default function HalamanProdukBaru() {
 
   return (
     <>
-      <PageHeader title="Tambah produk" description="Isi info dasar dulu. Harga per outlet bisa diatur setelah produk tersimpan." />
+      <PageHeader title="Tambah produk" description="Isi info dasar dulu. Foto dan harga per outlet bisa diatur setelah produk tersimpan." />
       <ProductForm canWrite={isOwner} />
     </>
   );
