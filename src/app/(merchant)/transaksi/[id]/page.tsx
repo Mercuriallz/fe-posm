@@ -1,8 +1,8 @@
 "use client";
 
-import { use } from "react";
+import { use, useState } from "react";
 import Link from "next/link";
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, SendIcon, Undo2Icon } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/shared/page-header";
@@ -13,6 +13,8 @@ import { useOrder, useOutlets } from "@/lib/queries";
 import { namaMetode, namaPerangkat } from "@/lib/transaksi";
 import { formatWaktu } from "@/lib/waktu";
 import { StatusOrderBadge } from "@/features/transaksi/status-badge";
+import { RefundDialog } from "@/features/transaksi/refund-dialog";
+import { SendReceiptDialog } from "@/features/transaksi/send-receipt-dialog";
 
 function Baris({ label, value, tebal, merah }: { label: string; value: React.ReactNode; tebal?: boolean; merah?: boolean }) {
   return (
@@ -90,6 +92,16 @@ function Rincian({ o }: { o: OrderDetail }) {
           </div>
         </section>
 
+        {o.refund && (
+          <section className="rounded-xl border border-destructive/40 bg-card p-4">
+            <h2 className="mb-2 font-medium">Refund</h2>
+            <Baris label="Jumlah" value={formatRupiah(o.refund.amount)} merah />
+            {o.refund.cashAmount > 0 && <Baris label="Dikembalikan tunai" value={formatRupiah(o.refund.cashAmount)} />}
+            <Baris label="Waktu" value={formatWaktu(o.refund.occurredAt, tz)} />
+            <Baris label="Alasan" value={o.refund.reason} />
+          </section>
+        )}
+
         <section className="rounded-xl border bg-card p-4">
           <h2 className="mb-2 font-medium">Info</h2>
           <Baris label="Waktu" value={formatWaktu(o.occurredAt, tz)} />
@@ -108,6 +120,8 @@ function Rincian({ o }: { o: OrderDetail }) {
 export default function DetailTransaksi({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { data, isLoading, isError, error } = useOrder(id);
+  const [refundOpen, setRefundOpen] = useState(false);
+  const [strukOpen, setStrukOpen] = useState(false);
 
   return (
     <>
@@ -117,6 +131,16 @@ export default function DetailTransaksi({ params }: { params: Promise<{ id: stri
         actions={
           <>
             {data && <StatusOrderBadge status={data.status} />}
+            {data && (
+              <Button variant="outline" onClick={() => setStrukOpen(true)}>
+                <SendIcon /> Kirim struk
+              </Button>
+            )}
+            {data?.status === "COMPLETED" && (
+              <Button variant="outline" onClick={() => setRefundOpen(true)}>
+                <Undo2Icon /> Refund
+              </Button>
+            )}
             <Button variant="outline" render={<Link href="/transaksi" />}>
               <ArrowLeftIcon /> Kembali
             </Button>
@@ -131,7 +155,11 @@ export default function DetailTransaksi({ params }: { params: Promise<{ id: stri
       ) : isError ? (
         <p className="text-sm text-destructive">{isErrorCode(error, "NOT_FOUND") ? "Transaksi tidak ditemukan." : pesanError(error)}</p>
       ) : data ? (
-        <Rincian o={data} />
+        <>
+          <Rincian o={data} />
+          <SendReceiptDialog open={strukOpen} onOpenChange={setStrukOpen} order={data} />
+          <RefundDialog open={refundOpen} onOpenChange={setRefundOpen} order={data} />
+        </>
       ) : null}
     </>
   );

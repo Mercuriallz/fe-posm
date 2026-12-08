@@ -117,6 +117,7 @@ export default function HalamanTransaksi() {
         >
           <option value="">Semua status</option>
           <option value="COMPLETED">Selesai</option>
+          <option value="REFUNDED">Di-refund</option>
           <option value="VOIDED">Dibatalkan</option>
         </NativeSelect>
         <Input

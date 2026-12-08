@@ -564,6 +564,150 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/ingredients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IngredientsController_list"];
+        put?: never;
+        post: operations["IngredientsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ingredients/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["IngredientsController_get"];
+        put?: never;
+        post?: never;
+        delete: operations["IngredientsController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["IngredientsController_update"];
+        trace?: never;
+    };
+    "/api/v1/products/{id}/recipe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["RecipeController_get"];
+        put: operations["RecipeController_set"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stocks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StocksController_stocks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stock-movements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StocksController_movements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stock-ins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["StocksController_stockIn"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stock-opnames": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["OpnamesController_list"];
+        put?: never;
+        post: operations["OpnamesController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stock-opnames/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["OpnamesController_get"];
+        put?: never;
+        post?: never;
+        delete: operations["OpnamesController_remove"];
+        options?: never;
+        head?: never;
+        patch: operations["OpnamesController_update"];
+        trace?: never;
+    };
+    "/api/v1/stock-opnames/{id}/finalize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["OpnamesController_finalize"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/orders": {
         parameters: {
             query?: never;
@@ -596,6 +740,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/orders/{id}/refund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["OrdersController_refund"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/shifts": {
         parameters: {
             query?: never;
@@ -622,6 +782,86 @@ export interface paths {
         get: operations["ShiftsController_summary"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/qris": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PaymentsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/{id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PaymentsController_status"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/{id}/sandbox-pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PaymentsController_sandboxPay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/webhooks/payment-gateway": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["WebhooksController_gateway"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/receipts/{orderId}/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["ReceiptsController_send"];
         delete?: never;
         options?: never;
         head?: never;
@@ -895,6 +1135,9 @@ export interface components {
             amount: number;
             cashReceived?: number;
             changeGiven?: number;
+            /** Format: uuid */
+            qrisIntentId?: string;
+            reference?: string;
         };
         OrderCompletedPayload: {
             /** Format: uuid */
@@ -915,6 +1158,18 @@ export interface components {
             note?: string;
             items: components["schemas"]["OrderItemPayload"][];
             payments: components["schemas"]["OrderPaymentPayload"][];
+        };
+        OrderRefundedPayload: {
+            /** Format: uuid */
+            refundId: string;
+            /** Format: uuid */
+            orderId: string;
+            /** Format: uuid */
+            shiftId?: string;
+            /** Format: uuid */
+            approvedById: string;
+            reason: string;
+            occurredAt: string;
         };
         OutletRowDto: {
             settings: {
@@ -1032,7 +1287,7 @@ export interface components {
             /** Format: uuid */
             id: string;
             /** @enum {string} */
-            type: "shift.opened" | "shift.closed" | "cash.moved" | "order.completed";
+            type: "shift.opened" | "shift.closed" | "cash.moved" | "order.completed" | "order.refunded";
             payload: {
                 [key: string]: unknown;
             };
@@ -1078,6 +1333,58 @@ export interface components {
             data: components["schemas"]["RejectedEventDto"][];
             nextCursor: string | null;
         };
+        CreateIngredientDto: {
+            name: string;
+            unit: string;
+            sku?: string;
+            minStock?: number;
+            isActive?: boolean;
+        };
+        UpdateIngredientDto: {
+            name?: string;
+            unit?: string;
+            sku?: string;
+            minStock?: number;
+            isActive?: boolean;
+        };
+        RecipeLineDto: {
+            /** Format: uuid */
+            ingredientId: string;
+            /** Format: uuid */
+            variantId?: string;
+            qty: number;
+        };
+        SetRecipeDto: {
+            items: components["schemas"]["RecipeLineDto"][];
+        };
+        StockInItemDto: {
+            /** Format: uuid */
+            ingredientId: string;
+            qty: number;
+            unitCost: number;
+        };
+        CreateStockInDto: {
+            /** Format: uuid */
+            outletId: string;
+            occurredAt?: string;
+            note?: string;
+            items: components["schemas"]["StockInItemDto"][];
+        };
+        OpnameItemDto: {
+            /** Format: uuid */
+            ingredientId: string;
+            countedQty: number;
+        };
+        CreateOpnameDto: {
+            /** Format: uuid */
+            outletId: string;
+            note?: string;
+            items: components["schemas"]["OpnameItemDto"][];
+        };
+        UpdateOpnameDto: {
+            note?: string;
+            items?: components["schemas"]["OpnameItemDto"][];
+        };
         RefDto: {
             id: string;
             name: string;
@@ -1089,7 +1396,7 @@ export interface components {
         };
         OrderListItemDto: {
             /** @enum {string} */
-            status: "COMPLETED" | "VOIDED";
+            status: "COMPLETED" | "VOIDED" | "REFUNDED";
             cashier: components["schemas"]["RefDto"] | null;
             device: components["schemas"]["DeviceRefDto"] | null;
             outlet: components["schemas"]["RefDto"] | null;
@@ -1140,19 +1447,35 @@ export interface components {
             /** @enum {string} */
             method: "CASH" | "QRIS" | "CARD" | "OTHER";
             id: string;
+            reference: string | null;
+            qrisIntentId: string | null;
             amount: number;
             cashReceived: number | null;
             changeGiven: number | null;
             occurredAt: string;
         };
+        RefundResponseDto: {
+            id: string;
+            orderId: string;
+            outletId: string;
+            shiftId: string | null;
+            requestedById: string;
+            approvedById: string;
+            reason: string;
+            amount: number;
+            cashAmount: number;
+            occurredAt: string;
+            createdAt: string;
+        };
         OrderDetailDto: {
             /** @enum {string} */
-            status: "COMPLETED" | "VOIDED";
+            status: "COMPLETED" | "VOIDED" | "REFUNDED";
             cashier: components["schemas"]["RefDto"] | null;
             device: components["schemas"]["DeviceRefDto"] | null;
             outlet: components["schemas"]["RefDto"] | null;
             items: components["schemas"]["OrderItemDto"][];
             payments: components["schemas"]["OrderPaymentDto"][];
+            refund: components["schemas"]["RefundResponseDto"] | null;
             id: string;
             outletId: string;
             deviceId: string;
@@ -1170,6 +1493,14 @@ export interface components {
             occurredAt: string;
             createdAt: string;
             version: number;
+        };
+        RefundDto: {
+            /** Format: uuid */
+            approverId: string;
+            pin: string;
+            reason: string;
+            /** Format: uuid */
+            shiftId?: string;
         };
         ShiftDto: {
             openedBy: components["schemas"]["RefDto"] | null;
@@ -1202,6 +1533,7 @@ export interface components {
             sales: number;
             in: number;
             out: number;
+            refunds: number;
             expected: number;
             counted: number | null;
             difference: number | null;
@@ -1224,9 +1556,40 @@ export interface components {
             cashMovements: components["schemas"]["CashMovementDto"][];
             orderCount: number;
             totalSales: number;
+            refundCount: number;
+            refundTotal: number;
+            netSales: number;
             discountTotal: number;
             taxTotal: number;
             serviceTotal: number;
+        };
+        CreateQrisDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            outletId: string;
+            amount: number;
+        };
+        QrisIntentDto: {
+            /** @enum {string} */
+            status: "PENDING" | "PAID" | "EXPIRED";
+            id: string;
+            outletId: string;
+            amount: number;
+            qrString: string;
+            expiresAt: string;
+            paidAt: string | null;
+            createdAt: string;
+        };
+        SendReceiptDto: {
+            target: string;
+        };
+        SendReceiptResponseDto: {
+            queued: boolean;
+            /** @enum {string} */
+            channel: "WHATSAPP" | "EMAIL";
+            target: string;
+            url: string;
         };
     };
     responses: never;
@@ -2389,12 +2752,354 @@ export interface operations {
             };
         };
     };
+    IngredientsController_list: {
+        parameters: {
+            query: {
+                q?: string;
+                isActive?: boolean;
+                limit: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    IngredientsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateIngredientDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    IngredientsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    IngredientsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    IngredientsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateIngredientDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecipeController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    RecipeController_set: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetRecipeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    StocksController_stocks: {
+        parameters: {
+            query: {
+                outletId: string;
+                q?: string;
+                lowStock?: boolean;
+                negative?: boolean;
+                limit: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    StocksController_movements: {
+        parameters: {
+            query: {
+                outletId: string;
+                ingredientId?: string;
+                type?: "SALE" | "REFUND" | "PURCHASE" | "OPNAME_ADJUST" | "WASTE";
+                from?: string;
+                to?: string;
+                limit: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    StocksController_stockIn: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Kunci unik per aksi (UUID, 1-255 karakter ASCII). Kirim ulang dengan kunci dan isi yang sama mengembalikan respons pertama (header `Idempotent-Replayed: true`) tanpa menjalankan ulang. Kunci sama dengan isi berbeda = 422; sedang diproses = 409 + Retry-After. */
+                "Idempotency-Key": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateStockInDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OpnamesController_list: {
+        parameters: {
+            query: {
+                outletId?: string;
+                status?: "DRAFT" | "FINALIZED";
+                limit: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OpnamesController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateOpnameDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OpnamesController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OpnamesController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OpnamesController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateOpnameDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OpnamesController_finalize: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     OrdersController_list: {
         parameters: {
             query: {
                 outletId?: string;
                 shiftId?: string;
-                status?: "COMPLETED" | "VOIDED";
+                status?: "COMPLETED" | "VOIDED" | "REFUNDED";
                 from?: string;
                 to?: string;
                 q?: string;
@@ -2434,6 +3139,34 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["OrderDetailDto"];
+                };
+            };
+        };
+    };
+    OrdersController_refund: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Kunci unik per aksi (UUID, 1-255 karakter ASCII). Kirim ulang dengan kunci dan isi yang sama mengembalikan respons pertama (header `Idempotent-Replayed: true`) tanpa menjalankan ulang. Kunci sama dengan isi berbeda = 422; sedang diproses = 409 + Retry-After. */
+                "Idempotency-Key": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefundDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RefundResponseDto"];
                 };
             };
         };
@@ -2481,6 +3214,125 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ShiftSummaryDto"];
+                };
+            };
+        };
+    };
+    PaymentsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateQrisDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QrisIntentDto"];
+                };
+            };
+        };
+    };
+    PaymentsController_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QrisIntentDto"];
+                };
+            };
+        };
+    };
+    PaymentsController_sandboxPay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QrisIntentDto"];
+                };
+            };
+        };
+    };
+    WebhooksController_gateway: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ok?: boolean;
+                        ignored?: boolean;
+                    };
+                };
+            };
+        };
+    };
+    ReceiptsController_send: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Kunci unik per aksi (UUID, 1-255 karakter ASCII). Kirim ulang dengan kunci dan isi yang sama mengembalikan respons pertama (header `Idempotent-Replayed: true`) tanpa menjalankan ulang. Kunci sama dengan isi berbeda = 422; sedang diproses = 409 + Retry-After. */
+                "Idempotency-Key": string;
+            };
+            path: {
+                orderId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendReceiptDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SendReceiptResponseDto"];
                 };
             };
         };

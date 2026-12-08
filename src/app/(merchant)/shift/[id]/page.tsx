@@ -69,9 +69,11 @@ export default function DetailShift({ params }: { params: Promise<{ id: string }
   return (
     <>
       {header}
-      <div className="mb-4 grid gap-3 sm:grid-cols-2">
+      <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Jumlah order" value={data.orderCount} />
-        <StatCard label="Total penjualan" value={formatRupiah(data.totalSales)} />
+        <StatCard label="Penjualan kotor" value={formatRupiah(data.totalSales)} />
+        <StatCard label={`Refund (${data.refundCount})`} value={data.refundTotal > 0 ? `-${formatRupiah(data.refundTotal)}` : formatRupiah(0)} />
+        <StatCard label="Penjualan bersih" value={formatRupiah(data.netSales)} />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -95,6 +97,7 @@ export default function DetailShift({ params }: { params: Promise<{ id: string }
           <Baris label="Penjualan tunai" value={formatRupiah(cash.sales)} />
           <Baris label="Kas masuk" value={formatRupiah(cash.in)} />
           <Baris label="Kas keluar" value={`-${formatRupiah(cash.out)}`} />
+          {cash.refunds > 0 && <Baris label="Refund tunai" value={`-${formatRupiah(cash.refunds)}`} />}
           <div className="mt-1 border-t pt-1">
             <Baris label="Seharusnya di laci" value={formatRupiah(cash.expected)} tebal />
             <Baris label="Dihitung kasir" value={cash.counted === null ? "Belum ditutup" : formatRupiah(cash.counted)} />

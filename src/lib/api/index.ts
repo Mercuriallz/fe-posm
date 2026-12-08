@@ -105,6 +105,19 @@ export const api = {
   orders: {
     list: (query: OrderListParams) => unwrap<Page<OrderListItem>>(client.GET(`${P}/orders`, { params: { query } })),
     get: (id: string) => unwrap<OrderDetail>(client.GET(`${P}/orders/{id}`, { params: { path: { id } } })),
+    /** Refund penuh. `kunci` = Idempotency-Key (wajib); PIN penyetuju diperiksa server. */
+    refund: (id: string, body: S["RefundDto"], kunci: string) =>
+      unwrap<S["RefundResponseDto"]>(
+        client.POST(`${P}/orders/{id}/refund`, { params: { path: { id }, header: { "Idempotency-Key": kunci } }, body }),
+      ),
+  },
+
+  receipts: {
+    /** Kirim struk digital ke email/WhatsApp. `kunci` = Idempotency-Key (wajib). */
+    send: (orderId: string, body: S["SendReceiptDto"], kunci: string) =>
+      unwrap<S["SendReceiptResponseDto"]>(
+        client.POST(`${P}/receipts/{orderId}/send`, { params: { path: { orderId }, header: { "Idempotency-Key": kunci } }, body }),
+      ),
   },
 
   shifts: {

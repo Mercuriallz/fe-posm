@@ -37,6 +37,7 @@ export const PENJELASAN_KODE: Record<string, string> = {
 
 export const NAMA_JENIS_EVENT: Record<string, string> = {
   "order.completed": "Transaksi selesai",
+  "order.refunded": "Refund transaksi",
   "shift.opened": "Buka shift",
   "shift.closed": "Tutup shift",
   "cash.moved": "Kas masuk/keluar",

@@ -47,6 +47,12 @@ export const PESAN_ERROR: Record<string, string> = {
   MODIFIER_SELECTION_INVALID: "Pilihan modifier tidak sesuai aturan grupnya.",
   OUTLET_PRICE_INVALID: "Harga/ketersediaan per outlet tidak valid. Cek outlet dan varian yang dipilih.",
   DEVICE_CODE_TAKEN: "Kode perangkat ini sudah dipakai perangkat lain.",
+  APPROVAL_INVALID: "PIN penyetuju salah, atau penyetuju bukan manajer/pemilik outlet ini.",
+  ORDER_NOT_REFUNDABLE: "Transaksi ini sudah di-refund atau tidak bisa di-refund.",
+  IDEMPOTENCY_KEY_IN_USE: "Permintaan yang sama masih diproses. Tunggu sebentar lalu coba lagi.",
+  IDEMPOTENCY_KEY_REUSED: "Permintaan tidak bisa diproses. Muat ulang halaman lalu coba lagi.",
+  IDEMPOTENCY_KEY_REQUIRED: "Permintaan tidak bisa diproses. Muat ulang halaman lalu coba lagi.",
+  IDEMPOTENCY_KEY_INVALID: "Permintaan tidak bisa diproses. Muat ulang halaman lalu coba lagi.",
   NETWORK: "Tidak bisa terhubung ke server. Cek koneksi internetmu.",
 };
 
