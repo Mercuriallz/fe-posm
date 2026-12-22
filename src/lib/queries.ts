@@ -1,7 +1,7 @@
 "use client";
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { api, type OrderListParams, type ProductListParams, type ShiftListParams } from "@/lib/api";
+import { api, type OrderListParams, type ProductListParams, type SalesReportParams, type ShiftListParams } from "@/lib/api";
 
 /** Kunci query terpusat supaya invalidasi konsisten. Data server tinggal di TanStack Query, bukan Zustand. */
 export const qk = {
@@ -19,6 +19,7 @@ export const qk = {
   shifts: ["shifts"] as const,
   shiftList: (p: ShiftListParams) => ["shifts", "list", p] as const,
   shiftSummary: (id: string) => ["shifts", "summary", id] as const,
+  reports: ["reports"] as const,
   devices: ["devices"] as const,
   rejected: (cursor?: string) => ["sync-rejected", cursor ?? null] as const,
 };
@@ -46,3 +47,10 @@ export const useShiftSummary = (id: string) =>
 export const useDevices = () => useQuery({ queryKey: qk.devices, queryFn: api.devices.list });
 export const useRejectedEvents = (cursor?: string) =>
   useQuery({ queryKey: qk.rejected(cursor), queryFn: () => api.sync.rejected({ limit: 20, cursor }), placeholderData: keepPreviousData });
+
+export const useDashboard = (outletId?: string) =>
+  useQuery({ queryKey: [...qk.reports, "dashboard", outletId ?? null], queryFn: () => api.reports.dashboard(outletId), refetchInterval: 60_000 });
+export const useSalesReport = (params: SalesReportParams, enabled = true) =>
+  useQuery({ queryKey: [...qk.reports, "sales", params], queryFn: () => api.reports.sales(params), placeholderData: keepPreviousData, enabled });
+export const useRefundReport = (params: { from: string; to: string; outletId?: string }, enabled = true) =>
+  useQuery({ queryKey: [...qk.reports, "refunds", params], queryFn: () => api.reports.refunds(params), placeholderData: keepPreviousData, enabled });

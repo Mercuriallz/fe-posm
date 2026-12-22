@@ -1,5 +1,6 @@
 // Satu pintu impor ikon lucide yang dipakai di navigasi.
 export {
+  BarChart3Icon,
   BoxesIcon,
   ClockIcon,
   ReceiptIcon,

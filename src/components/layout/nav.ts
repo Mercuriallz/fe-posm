@@ -1,4 +1,5 @@
 import {
+  BarChart3Icon,
   BoxesIcon,
   ChecklistIcon,
   ClockIcon,
@@ -29,6 +30,7 @@ export const NAV: NavGroup[] = [
     items: [
       { href: "/transaksi", label: "Transaksi", icon: ReceiptIcon },
       { href: "/shift", label: "Shift", icon: ClockIcon },
+      { href: "/laporan", label: "Laporan", icon: BarChart3Icon },
     ],
   },
   {

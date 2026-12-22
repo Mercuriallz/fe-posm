@@ -127,6 +127,12 @@ export type CashMovement = Schemas["CashMovementDto"];
 /** GET /devices mengembalikan array polos (bukan Page). */
 export type Device = Schemas["DeviceDto"];
 export type RejectedEvent = Schemas["RejectedEventDto"];
+export type SalesReport = Schemas["SalesReportDto"];
+export type SalesRow = Schemas["SalesRowDto"];
+export type Dashboard = Schemas["DashboardDto"];
+export type RefundReport = Schemas["RefundReportDto"];
+export type SalesGroupBy = SalesReport["groupBy"];
+export type SalesReportParams = { from: string; to: string; groupBy: SalesGroupBy; outletId?: string };
 
 export type OrderListParams = {
   limit: number;

@@ -12,6 +12,10 @@ import type {
   OrderListItem,
   OrderListParams,
   Page,
+  Dashboard,
+  RefundReport,
+  SalesReport,
+  SalesReportParams,
   Product,
   ProductListParams,
   RejectedEvent,
@@ -131,6 +135,25 @@ export const api = {
       unwrap<S["SendReceiptResponseDto"]>(
         client.POST(`${P}/receipts/{orderId}/send`, { params: { path: { orderId }, header: { "Idempotency-Key": kunci } }, body }),
       ),
+  },
+
+  reports: {
+    dashboard: (outletId?: string) =>
+      unwrap<Dashboard>(client.GET(`${P}/reports/dashboard`, { params: { query: { outletId } } })),
+    sales: (query: SalesReportParams) => unwrap<SalesReport>(client.GET(`${P}/reports/sales`, { params: { query } })),
+    refunds: (query: { from: string; to: string; outletId?: string }) =>
+      unwrap<RefundReport>(client.GET(`${P}/reports/refunds`, { params: { query } })),
+    /** CSV laporan penjualan sebagai Blob (untuk diunduh). */
+    exportSales: async (query: SalesReportParams): Promise<Blob> => {
+      const qs = new URLSearchParams({ from: query.from, to: query.to, groupBy: query.groupBy });
+      if (query.outletId) qs.set("outletId", query.outletId);
+      const res = await fetch(`/api/proxy${P}/reports/sales/export?${qs}`);
+      if (!res.ok) {
+        const e = (await res.json().catch(() => ({}))) as { code?: string; message?: string };
+        throw new ApiError(res.status, e.code ?? "INTERNAL", e.message ?? res.statusText);
+      }
+      return res.blob();
+    },
   },
 
   shifts: {

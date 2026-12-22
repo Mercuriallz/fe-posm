@@ -820,6 +820,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/reports/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ReportsController_dashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ReportsController_sales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/sales/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ReportsController_exportSales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reports/refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ReportsController_refunds"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/payments/qris": {
         parameters: {
             query?: never;
@@ -1594,6 +1658,78 @@ export interface components {
             discountTotal: number;
             taxTotal: number;
             serviceTotal: number;
+        };
+        DashboardDayDto: {
+            orders: number;
+            gross: number;
+            refunds: number;
+            net: number;
+            averageOrder: number;
+        };
+        DashboardTopProductDto: {
+            productId: string;
+            name: string;
+            quantity: number;
+            amount: number;
+        };
+        DashboardOutletDto: {
+            outletId: string;
+            name: string;
+            orders: number;
+            net: number;
+        };
+        SalesRowDto: {
+            key: string;
+            label: string;
+            orders: number;
+            quantity: number;
+            amount: number;
+            refunds: number;
+            net: number;
+        };
+        DashboardDto: {
+            today: components["schemas"]["DashboardDayDto"];
+            yesterday: components["schemas"]["DashboardDayDto"];
+            topProducts: components["schemas"]["DashboardTopProductDto"][];
+            outlets: components["schemas"]["DashboardOutletDto"][];
+            hourly: components["schemas"]["SalesRowDto"][];
+        };
+        SalesTotalsDto: {
+            orderCount: number;
+            gross: number;
+            discount: number;
+            tax: number;
+            service: number;
+            refundCount: number;
+            refundTotal: number;
+            net: number;
+            averageOrder: number;
+        };
+        SalesReportDto: {
+            /** @enum {string} */
+            groupBy: "day" | "hour" | "product" | "category" | "cashier" | "payment";
+            from: string;
+            to: string;
+            totals: components["schemas"]["SalesTotalsDto"];
+            rows: components["schemas"]["SalesRowDto"][];
+        };
+        RefundReportRowDto: {
+            id: string;
+            orderId: string;
+            receiptNo: string;
+            outletName: string;
+            amount: number;
+            reason: string;
+            requestedBy: string;
+            approvedBy: string;
+            occurredAt: string;
+        };
+        RefundReportDto: {
+            from: string;
+            to: string;
+            count: number;
+            total: number;
+            rows: components["schemas"]["RefundReportRowDto"][];
         };
         CreateQrisDto: {
             /** Format: uuid */
@@ -3314,6 +3450,99 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ShiftSummaryDto"];
+                };
+            };
+        };
+    };
+    ReportsController_dashboard: {
+        parameters: {
+            query?: {
+                outletId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DashboardDto"];
+                };
+            };
+        };
+    };
+    ReportsController_sales: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                outletId?: string;
+                groupBy: "day" | "hour" | "product" | "category" | "cashier" | "payment";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesReportDto"];
+                };
+            };
+        };
+    };
+    ReportsController_exportSales: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                outletId?: string;
+                groupBy: "day" | "hour" | "product" | "category" | "cashier" | "payment";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description File CSV */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+        };
+    };
+    ReportsController_refunds: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+                outletId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RefundReportDto"];
                 };
             };
         };
