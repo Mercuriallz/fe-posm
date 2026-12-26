@@ -145,3 +145,18 @@ export type OrderListParams = {
 };
 
 export type ShiftListParams = { limit: number; cursor?: string; outletId?: string; state?: "open" | "closed"; from?: string; to?: string };
+
+export type StockRow = {
+  ingredientId: string;
+  name: string;
+  unit: string;
+  sku: string | null;
+  outletId: string;
+  qty: number;
+  minStock: number;
+  isLow: boolean;
+  isNegative: boolean;
+  updatedAt: string | null;
+};
+export type StockListParams = { outletId: string; q?: string; lowStock?: boolean; negative?: boolean; cursor?: string; limit: number };
+export type Ingredient = { id: string; name: string; unit: string; sku: string | null; isActive: boolean };

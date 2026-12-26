@@ -5,6 +5,7 @@ import {
   ClockIcon,
   HomeIcon,
   LayersIcon,
+  PackageIcon,
   ReceiptIcon,
   RefreshCwOffIcon,
   SmartphoneIcon,
@@ -39,6 +40,7 @@ export const NAV: NavGroup[] = [
       { href: "/produk", label: "Produk", icon: BoxesIcon, exact: true },
       { href: "/produk/kategori", label: "Kategori", icon: TagsIcon },
       { href: "/produk/modifier", label: "Modifier", icon: LayersIcon },
+      { href: "/stok", label: "Stok", icon: PackageIcon },
     ],
   },
   {

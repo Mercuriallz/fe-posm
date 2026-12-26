@@ -23,6 +23,9 @@ import type {
   ShiftListParams,
   ShiftSummary,
   Staff,
+  Ingredient,
+  StockListParams,
+  StockRow,
   Variant,
 } from "./types";
 
@@ -135,6 +138,15 @@ export const api = {
       unwrap<S["SendReceiptResponseDto"]>(
         client.POST(`${P}/receipts/{orderId}/send`, { params: { path: { orderId }, header: { "Idempotency-Key": kunci } }, body }),
       ),
+  },
+
+  stock: {
+    list: (query: StockListParams) => unwrap<Page<StockRow>>(client.GET(`${P}/stocks`, { params: { query } })),
+    ingredients: (query: { limit: number; cursor?: string }) =>
+      unwrap<Page<Ingredient>>(client.GET(`${P}/ingredients`, { params: { query } })),
+    /** `kunci` = Idempotency-Key (wajib): stok masuk tidak boleh tercatat dua kali. */
+    stockIn: (body: S["CreateStockInDto"], kunci: string) =>
+      unwrap<unknown>(client.POST(`${P}/stock-ins`, { params: { header: { "Idempotency-Key": kunci } }, body })),
   },
 
   reports: {

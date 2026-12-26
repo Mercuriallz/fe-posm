@@ -1,7 +1,7 @@
 "use client";
 
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { api, type OrderListParams, type ProductListParams, type SalesReportParams, type ShiftListParams } from "@/lib/api";
+import { api, type Ingredient, type OrderListParams, type StockListParams, type ProductListParams, type SalesReportParams, type ShiftListParams } from "@/lib/api";
 
 /** Kunci query terpusat supaya invalidasi konsisten. Data server tinggal di TanStack Query, bukan Zustand. */
 export const qk = {
@@ -20,6 +20,8 @@ export const qk = {
   shiftList: (p: ShiftListParams) => ["shifts", "list", p] as const,
   shiftSummary: (id: string) => ["shifts", "summary", id] as const,
   reports: ["reports"] as const,
+  stocks: ["stocks"] as const,
+  ingredients: ["ingredients"] as const,
   devices: ["devices"] as const,
   rejected: (cursor?: string) => ["sync-rejected", cursor ?? null] as const,
 };
@@ -54,3 +56,22 @@ export const useSalesReport = (params: SalesReportParams, enabled = true) =>
   useQuery({ queryKey: [...qk.reports, "sales", params], queryFn: () => api.reports.sales(params), placeholderData: keepPreviousData, enabled });
 export const useRefundReport = (params: { from: string; to: string; outletId?: string }, enabled = true) =>
   useQuery({ queryKey: [...qk.reports, "refunds", params], queryFn: () => api.reports.refunds(params), placeholderData: keepPreviousData, enabled });
+
+export const useStocks = (params: StockListParams, enabled = true) =>
+  useQuery({ queryKey: [...qk.stocks, params], queryFn: () => api.stock.list(params), placeholderData: keepPreviousData, enabled });
+/** Semua bahan baku aktif (ikuti cursor sampai habis) untuk pilihan di form stok masuk. */
+export const useAllIngredients = (enabled = true) =>
+  useQuery({
+    queryKey: qk.ingredients,
+    enabled,
+    queryFn: async () => {
+      const out: Ingredient[] = [];
+      let cursor: string | undefined;
+      do {
+        const page = await api.stock.ingredients({ limit: 100, cursor });
+        out.push(...page.data);
+        cursor = page.nextCursor ?? undefined;
+      } while (cursor);
+      return out.filter((i) => i.isActive).sort((a, b) => a.name.localeCompare(b.name, "id"));
+    },
+  });

@@ -9,6 +9,7 @@ export {
   ListChecksIcon as ChecklistIcon,
   HomeIcon,
   LayersIcon,
+  PackageIcon,
   StoreIcon,
   TagsIcon,
   UsersIcon,

@@ -372,6 +372,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/products/{id}/availability": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["ProductsController_setAvailability"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/products/{id}/outlet-prices": {
         parameters: {
             query?: never;
@@ -652,6 +668,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["StocksController_stocks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/stocks/product-status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["StocksController_productStatus"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1115,6 +1147,11 @@ export interface components {
         };
         SetProductModifierGroupsDto: {
             groupIds: string[];
+        };
+        SetAvailabilityDto: {
+            /** Format: uuid */
+            outletId: string;
+            isAvailable: boolean;
         };
         OutletPriceDto: {
             /** Format: uuid */
@@ -2570,6 +2607,29 @@ export interface operations {
             };
         };
     };
+    ProductsController_setAvailability: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetAvailabilityDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     ProductsController_setPrices: {
         parameters: {
             query?: never;
@@ -3143,6 +3203,25 @@ export interface operations {
                 negative?: boolean;
                 limit: number;
                 cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    StocksController_productStatus: {
+        parameters: {
+            query: {
+                outletId: string;
             };
             header?: never;
             path?: never;
