@@ -16,6 +16,7 @@ import { FormDialog } from "@/components/shared/form-dialog";
 import { api, type Outlet } from "@/lib/api";
 import { fieldErrors, isErrorCode, pesanError } from "@/lib/errors";
 import { qk } from "@/lib/queries";
+import { OutletLogoField } from "./outlet-logo-field";
 
 const skemaOutlet = z.object({
   name: z.string().trim().min(1, "Isi nama outlet").max(100),
@@ -187,6 +188,7 @@ export function OutletSettingsDialog({ open, onOpenChange, outlet }: { open: boo
       description="Berlaku untuk transaksi dan struk di outlet ini."
     >
       <form onSubmit={handleSubmit((v) => simpan.mutate(v))} className="space-y-4" noValidate>
+        {outlet && <OutletLogoField key={outlet.id} outlet={outlet} />}
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Pajak (%)" htmlFor="s-tax" error={formState.errors.taxPercent?.message} hint="Mis. 11 untuk PPN 11%">
             <Input id="s-tax" inputMode="decimal" className="h-9" placeholder="0" {...register("taxPercent")} />

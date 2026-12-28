@@ -47,6 +47,14 @@ export const api = {
     updateSettings: (id: string, body: S["OutletSettingsDto"]) =>
       unwrap<Outlet>(client.PATCH(`${P}/outlets/{id}/settings`, { params: { path: { id } }, body })),
     remove: (id: string) => unwrap<unknown>(client.DELETE(`${P}/outlets/{id}`, { params: { path: { id } } })),
+    uploadLogo: (id: string, file: File) => {
+      const fd = new FormData();
+      fd.append("image", file);
+      return unwrap<Outlet>(
+        client.POST(`${P}/outlets/{id}/logo`, { params: { path: { id } }, body: fd as never, bodySerializer: (b: unknown) => b as BodyInit }),
+      );
+    },
+    removeLogo: (id: string) => unwrap<Outlet>(client.DELETE(`${P}/outlets/{id}/logo`, { params: { path: { id } } })),
   },
 
   staff: {

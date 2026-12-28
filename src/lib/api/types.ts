@@ -30,6 +30,7 @@ export type OutletSettings = {
   servicePercent?: number;
   receiptHeader?: string;
   receiptFooter?: string;
+  logoUrl?: string;
   wifiInfo?: string;
   socialMedia?: string;
 };
